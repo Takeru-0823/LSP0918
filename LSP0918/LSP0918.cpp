@@ -3,7 +3,6 @@
 #include <ctime>
 using namespace std;
 
-void mainLoop();
 void showHand(const int hand, bool player = true);
 int Compare(const int hand, const int oppHand);
 void Result(const int result);
@@ -19,12 +18,6 @@ int main()
 {
 	srand((unsigned int)time(NULL));
 
-	mainLoop();
-
-}
-
-void mainLoop()
-{
 	int hand = 0;
 	int oppHand = 0;
 	bool player = false;
@@ -38,6 +31,7 @@ void mainLoop()
 		cin >> hand;
 
 	} while (hand < 0 || hand > 2);
+
 	showHand(hand);
 
 	oppHand = rand() % 3;
@@ -48,6 +42,7 @@ void mainLoop()
 	Result(result);
 
 }
+
 
 void showHand(const int hand, bool player)
 {
