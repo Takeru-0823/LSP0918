@@ -3,7 +3,7 @@
 #include <ctime>
 using namespace std;
 
-void showHand(const int hand, bool player = true);
+void ShowHand(const int hand, bool player = true);
 int Compare(const int hand, const int oppHand);
 void Result(const int result);
 
@@ -20,7 +20,6 @@ int main()
 
 	int hand = 0;
 	int oppHand = 0;
-	bool player = false;
 	int result;
 
 
@@ -32,10 +31,10 @@ int main()
 
 	} while (hand < 0 || hand > 2);
 
-	showHand(hand);
+	ShowHand(hand);
 
 	oppHand = rand() % 3;
-	showHand(oppHand, player);
+	ShowHand(oppHand, false);
 
 	result = Compare(hand, oppHand);
 
@@ -44,7 +43,7 @@ int main()
 }
 
 
-void showHand(const int hand, bool player)
+void ShowHand(int hand, bool player)
 {
 	if (hand == 0)
 	{
@@ -82,7 +81,7 @@ void showHand(const int hand, bool player)
 	cout << endl;
 }
 
-int Compare(const int hand, const int oppHand)
+int Compare(int hand, int oppHand)
 {
 	if (hand == oppHand)
 	{
@@ -99,19 +98,29 @@ int Compare(const int hand, const int oppHand)
 	
 }
 
-void Result(const int result)
+void Result(int result)
 {
-	if (result == Drow)
+	//配列にする
+	const char str[][32] =
 	{
-		cout << "あいこ" << endl;
-	}
-	else if (result == Win)
-	{
-		cout << "あなたの勝ち" << endl;
-	}
-	else
-	{
-		cout << "相手の勝ち" << endl;
-	}
+		{"あなたの勝ち"},
+		{"相手の勝ち"},
+		{"あいこ"}
+	};
+
+	cout << str[result] << endl;
+
+	//if (result == Drow)
+	//{
+	//	cout << "あいこ" << endl;
+	//}
+	//else if (result == Win)
+	//{
+	//	cout << "あなたの勝ち" << endl;
+	//}
+	//else
+	//{
+	//	cout << "相手の勝ち" << endl;
+	//}
 }
 
