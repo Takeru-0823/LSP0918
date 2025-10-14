@@ -109,7 +109,6 @@ void Result(const int result)
 	if (result == Drow)
 	{
 		cout << "あいこ" << endl;
-		mainLoop();
 	}
 	else if (result == Win)
 	{
