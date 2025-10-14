@@ -11,7 +11,7 @@ enum Result
 {
 	Win,
 	Lose,
-	Drow
+	Draw
 };
 
 int main()
@@ -45,47 +45,30 @@ int main()
 
 void ShowHand(int hand, bool player)
 {
-	if (hand == 0)
+	const char str[][16] =
 	{
-		if (player == true)
-		{
-			cout << "あなた : グー";
-		}
-		else
-		{
-			cout << "相手 : グー";
-		}
-	}
-	else if (hand == 1)
+		{"グー"},
+		{"チョキ"},
+		{"パー"}
+	};
+
+	if (player == true)
 	{
-		if (player == true)
-		{
-			cout << "あなた : チョキ";
-		}
-		else
-		{
-			cout << "相手 : チョキ";
-		}
+		cout << "あなた : ";
 	}
 	else
 	{
-		if (player == true)
-		{
-			cout << "あなた : パー";
-		}
-		else
-		{
-			cout << "相手 : パー";
-		}
+		cout << "相手 : ";
 	}
-	cout << endl;
+
+	cout << str[hand] << endl;
 }
 
 int Compare(int hand, int oppHand)
 {
 	if (hand == oppHand)
 	{
-		return Drow;
+		return Draw;
 	}
 	else if (hand == 0 && oppHand == 1 || hand == 1 && oppHand == 2 || hand == 2 && oppHand == 0)
 	{
@@ -100,7 +83,6 @@ int Compare(int hand, int oppHand)
 
 void Result(int result)
 {
-	//配列にする
 	const char str[][32] =
 	{
 		{"あなたの勝ち"},
@@ -110,17 +92,5 @@ void Result(int result)
 
 	cout << str[result] << endl;
 
-	//if (result == Drow)
-	//{
-	//	cout << "あいこ" << endl;
-	//}
-	//else if (result == Win)
-	//{
-	//	cout << "あなたの勝ち" << endl;
-	//}
-	//else
-	//{
-	//	cout << "相手の勝ち" << endl;
-	//}
 }
 
