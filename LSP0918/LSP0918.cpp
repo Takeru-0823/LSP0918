@@ -44,11 +44,12 @@ int main()
 
 void ShowHand(int hand, bool player)
 {
-	const char str[][16] =
+	// 文字列の配列はポインタにする
+	const char* str[] =
 	{
-		{"グー"},
-		{"チョキ"},
-		{"パー"}
+		"グー",
+		"チョキ",
+		"パー"
 	};
 
 	if (player == true)
@@ -82,11 +83,11 @@ Result Compare(int hand, int oppHand)
 
 void gameResult(Result result)
 {
-	const char str[][32] =
+	const char* str[] =
 	{
-		{"あなたの勝ち"},
-		{"相手の勝ち"},
-		{"あいこ"}
+		"あなたの勝ち",
+		"相手の勝ち",
+		"あいこ"
 	};
 
 	cout << str[result] << endl;
