@@ -3,10 +3,6 @@
 #include <ctime>
 using namespace std;
 
-void ShowHand(const int hand, bool player = true);
-int Compare(const int hand, const int oppHand);
-void Result(const int result);
-
 enum Result
 {
 	Win,
@@ -14,14 +10,17 @@ enum Result
 	Draw
 };
 
+void ShowHand(int hand, bool player = true);
+void gameResult(Result result);
+Result Compare(int hand, int oppHand);
+
 int main()
 {
 	srand((unsigned int)time(NULL));
 
 	int hand = 0;
 	int oppHand = 0;
-	int result;
-
+	Result result;
 
 	do
 	{
@@ -38,7 +37,7 @@ int main()
 
 	result = Compare(hand, oppHand);
 
-	Result(result);
+	gameResult(result);
 
 }
 
@@ -64,7 +63,7 @@ void ShowHand(int hand, bool player)
 	cout << str[hand] << endl;
 }
 
-int Compare(int hand, int oppHand)
+Result Compare(int hand, int oppHand)
 {
 	if (hand == oppHand)
 	{
@@ -81,7 +80,7 @@ int Compare(int hand, int oppHand)
 	
 }
 
-void Result(int result)
+void gameResult(Result result)
 {
 	const char str[][32] =
 	{
@@ -91,6 +90,5 @@ void Result(int result)
 	};
 
 	cout << str[result] << endl;
-
 }
 
